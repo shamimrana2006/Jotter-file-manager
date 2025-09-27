@@ -223,8 +223,10 @@ export default function SignUP() {
           <div>or</div>
 
           <button
-           onClick={() => {
-              window.location.href = "http://localhost:3000/auth/google";
+            onClick={() => {
+              window.location.href = `${
+                import.meta.env.VITE_BASEURL
+              }/auth/google`;
             }}
             className="border  text-center flex items-center justify-center gap-2 border-gray-500 rounded-2xl !p-4 "
           >

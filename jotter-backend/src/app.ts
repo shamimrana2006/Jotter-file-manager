@@ -44,7 +44,7 @@ app.get(
   "/auth/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: "http://localhost:5173/signin",
+    failureRedirect: `${process.env.ORIGIN1}/signin`,
   }),
   async (req: Request, res: Response) => {
     const isSecure = req?.secure;
@@ -77,7 +77,7 @@ app.get(
       "30m"
     );
     cookieGenerate(res, { cookieName: "token", cookieValue: token, isSecure,maxAgeMinute:30 });
-    res.redirect("http://localhost:5173/");
+    res.redirect(process.env.ORIGIN1!);
   }
 );
 

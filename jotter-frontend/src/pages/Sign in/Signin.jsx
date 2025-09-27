@@ -128,7 +128,7 @@ export default function Signin() {
 
           <button
             onClick={() => {
-              window.location.href = "http://localhost:3000/auth/google";
+              window.location.href = `${import.meta.env.VITE_BASEURL}/auth/google`;
             }}
             className="border w-full text-center flex items-center justify-center gap-2 border-gray-500 rounded-2xl !p-4 "
           >
